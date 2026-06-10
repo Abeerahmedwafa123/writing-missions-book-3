@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing Missions — Book 3 | Image Library</title>
+<style>
+  :root{ --navy:#0f2c4d; --orange:#f47b20; --gold:#c8a046; --ink:#1b2a3a; --bg:#f5f7fa; --card:#ffffff; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  header{background:linear-gradient(135deg,var(--navy),#16406e);color:#fff;padding:36px 24px;text-align:center;}
+  header h1{font-size:1.9rem;letter-spacing:.5px;}
+  header p{opacity:.85;margin-top:8px;font-size:.95rem;}
+  .bar{height:5px;background:linear-gradient(90deg,var(--orange),var(--gold));}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 64px;}
+  .note{background:#fff;border-left:4px solid var(--orange);padding:14px 18px;border-radius:8px;font-size:.9rem;color:#444;margin-bottom:28px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+  .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(15,44,77,.08);transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(15,44,77,.14);}
+  .thumb{background:#eef1f5;aspect-ratio:16/11;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .thumb img{width:100%;height:100%;object-fit:cover;}
+  .body{padding:14px 16px 18px;}
+  .body h3{color:var(--navy);font-size:1.05rem;margin-bottom:8px;}
+  .url{display:block;width:100%;font-size:.78rem;font-family:'Consolas',monospace;background:#f2f4f7;border:1px solid #e2e6ec;border-radius:7px;padding:8px 10px;color:#33506f;word-break:break-all;margin-bottom:10px;}
+  .row{display:flex;gap:8px;}
+  button,a.btn{flex:1;text-align:center;text-decoration:none;cursor:pointer;border:none;border-radius:7px;padding:9px 0;font-size:.82rem;font-weight:600;}
+  .copy{background:var(--orange);color:#fff;}
+  .copy:active{background:#d96a14;}
+  .open{background:var(--navy);color:#fff;}
+  footer{text-align:center;color:#7a8aa0;font-size:.82rem;padding:24px;}
+  .copied{background:var(--gold)!important;}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <h1>Writing Missions — Book 3</h1>
+  <p>Image library for the Power Up Book 3 writing app · 9 unit illustrations</p>
+</header>
+<div class="bar"></div>
+<div class="wrap">
+  <div class="note">
+    <strong>How to use:</strong> each card shows the live URL for one unit image. Click <em>Copy link</em> and paste it straight into your app, or <em>Open</em> to view the raw image. Links stay the same when you replace an image of the same name in this repository.
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<footer>Hosted on GitHub Pages · Monglish International Academy</footer>
+<script>
+  const grid=document.getElementById('grid');
+  const base=location.href.replace(/index\.html?$/,'').replace(/\/?$/,'/');
+  for(let i=1;i<=9;i++){
+    const file='unit-'+i+'.png';
+    const url=base+file;
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=
+      '<div class="thumb"><img loading="lazy" src="'+file+'" alt="Unit '+i+'"></div>'+
+      '<div class="body"><h3>Unit '+i+'</h3>'+
+      '<code class="url">'+url+'</code>'+
+      '<div class="row">'+
+        '<button class="copy" data-url="'+url+'">Copy link</button>'+
+        '<a class="btn open" href="'+file+'" target="_blank" rel="noopener">Open</a>'+
+      '</div></div>';
+    grid.appendChild(card);
+  }
+  grid.addEventListener('click',e=>{
+    if(e.target.classList.contains('copy')){
+      const b=e.target;
+      navigator.clipboard.writeText(b.dataset.url).then(()=>{
+        const t=b.textContent;b.textContent='Copied!';b.classList.add('copied');
+        setTimeout(()=>{b.textContent=t;b.classList.remove('copied');},1400);
+      });
+    }
+  });
+</script>
+</body>
+</html>
